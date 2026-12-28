@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open If You Are</title>
+<meta name="description" content="Each shop's agent promises “I'll stay open late if enough neighbours do,” and the street opens only when every promise holds.">
+<meta property="og:image" content="web/public/img/cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23222427' d='M0 0h16v16H0z'/><path fill='%23deaa5c' d='M3 8h10v6H3z'/><path fill='%239c9ea3' d='M3 3h10v5H3z'/></svg>">
+<link rel="stylesheet" href="web/src/style.css">
+</head>
+<body>
+<main>
+<section class="stage">
+  <header><b>Open If You Are</b><nav><a href="#how">How it works</a><a href="#tests">Tests</a><a href="https://github.com/sesepark/contest-open-if-you-are">Code</a></nav></header>
+  <div class="top">
+    <h1>Nobody wants to be the only shop open.</h1>
+    <button class="run" id="run">Run tonight</button>
+    <p>Each shop's agent promises “I'll stay open late if enough neighbours do,” and the street opens only when every promise holds.</p>
+    <div id="count" role="status"></div>
+  </div>
+  <div class="scene"><small>Example shops, real sales averages from Seongsu, Seoul</small><small id="reader"></small>
+    <svg id="street" viewBox="28 400 1860 568" preserveAspectRatio="xMidYMin slice" role="img"></svg></div>
+  <ul id="shops"></ul>
+  <div class="controls">
+    <button id="fan">The izakaya's fan breaks</button>
+    <button id="no">Wine bar says no</button>
+    <button id="down" aria-pressed="false">Model goes down</button>
+    <button id="earn">Ask what the wine bar earns</button>
+    <button id="again" class="quiet">Start over</button>
+  </div>
+  <p id="probe" hidden role="status"></p>
+  <details id="logBox"><summary>What the agents did tonight <span id="logCount"></span></summary>
+    <div class="scroll"><table><thead><tr><th>Who</th><th>Did what</th><th>Check</th><th>Decided by</th></tr></thead><tbody id="log"></tbody></table></div></details>
+</section>
+
+<section class="part">
+  <h2>One broken fan closes five shops. One question reopens four of them.</h2>
+  <div class="three">
+    <figure><svg id="six" viewBox="28 400 1860 480"></svg><figcaption><b>Six open</b>Every owner's condition holds.</figcaption></figure>
+    <figure><svg id="one" viewBox="28 400 1860 480"></svg><figcaption><b>One open</b>The izakaya drops out. The wine bar needed five, the soup house four, and so on down the street.</figcaption></figure>
+    <figure><svg id="five" viewBox="28 400 1860 480"></svg><figcaption><b>Five open</b>The street agent asks only the wine bar whether four is enough. The owner says yes.</figcaption></figure>
+  </div>
+</section>
+
+<section class="part" id="how">
+  <h2>The street agent never sees a shop's books.</h2>
+  <ol class="flow">
+    <li><b>Shop agent</b><i>one per shop</i>Reads its owner's message. Can look at its own books and bookings.</li>
+    <li><b>Checker</b><i>plain code</i>Compares the promise with the owner's own words. Sends a wrong one back.</li>
+    <li><b>Street agent</b><i>one per street</i>Gets promises only. When one breaks, picks one owner to ask.</li>
+    <li><b>Owner</b><i>a person</i>Says yes or no on the phone. A no is final for the night.</li>
+    <li><b>Runner</b><i>plain code</i>Changes closing times and tells booked guests, once each.</li>
+  </ol>
+  <div class="scroll"><table class="wide">
+    <tr><th></th><th>Can read</th><th>Can do</th><th>Cannot do</th></tr>
+    <tr><th>Shop agent</th><td>Its owner's message, its own books and bookings</td><td>Hand in a promise, ask its owner</td><td>Read another shop's books. No such tool exists</td></tr>
+    <tr><th>Street agent</th><td>Closing time, number of shops needed, shop names</td><td>Choose one question from a computed list and write it</td><td>See money, change a promise</td></tr>
+    <tr><th>Checker</th><td>The model's output and the owner's message</td><td>Pass it, send it back once, or stop it</td><td>Write anything new</td></tr>
+    <tr><th>Runner</th><td>Checked promises and owners' answers</td><td>Change hours, keep or release bookings</td><td>Act on anything an owner did not say</td></tr>
+  </table></div>
+  <div class="two">
+    <div><h3>When the model fails</h3><p>A timeout or a broken reply hands the message to simple rules. If the rules are not sure either, the owner gets a question. Nothing is filled in by guessing. Press “Model goes down” and run the evening again to see it.</p>
+      <h3>When the app stops halfway</h3><p>The night is stored as a list of events and rebuilt from it. Every message to a guest has its own key, so it goes out once even if the app stops between sending and saving. Reload this page in the middle of a night to try it.</p></div>
+    <form id="connect"><h3>Connect a model</h3><p><span id="source"></span> To run it live, give the address of any server that speaks the OpenAI chat format, such as Ollama on your own computer. The key stays in this tab's memory.</p>
+      <label>Address <input name="url" required placeholder="http://localhost:11434/v1"></label><label>Model <input name="name" required placeholder="qwen3:8b"></label><label>Key, if needed <input name="key" type="password" autocomplete="off"></label><button>Use this model</button><p id="connected" role="status"></p></form>
+  </div>
+</section>
+
+<section class="part" id="tests">
+  <h2>What was measured, including what failed</h2>
+  <div class="two">
+    <div><h3>Reading owners' messages</h3><div class="scroll"><table id="scores" class="wide"></table></div>
+      <p id="speed"></p><p id="runs"></p>
+      <small>The messages were written for this test with an AI model, not by real owners. The first run, the timings and the tuning messages are in the <a href="https://github.com/sesepark/contest-open-if-you-are#tests">README</a>.</small></div>
+    <div><ul class="sums">
+        <li><b>5,000</b>random streets matched, the same answer as a full search every time</li>
+        <li><b>76</b>points where the test stops the app, and all 22 messages still go out once</li>
+      </ul>
+      <pre>$ npm test
+# pass 21
+# fail 0</pre></div>
+  </div>
+  <div class="two">
+    <figure><h3>Is the weak night weak enough?</h3><svg id="bins" viewBox="0 0 620 240" role="img" aria-label="Night sales in 2025 divided by 2024"></svg><figcaption id="binsText"></figcaption><small>Source: Seoul Open Data Plaza, sales by district (OA-15572), 2023 to 2025</small>
+      <h3>Limits</h3>
+      <ul class="limits">
+    <li>The shops, their bookings and the owners' words are examples. No street has used this yet.</li>
+    <li>Sales are averages for a district and trade over a quarter. They cannot say what one shop earns on one night.</li>
+    <li>Sending is simulated. A real street would need each shop's booking system connected.</li>
+  </ul></figure>
+    <figure><h3>People stay out later than the spending</h3><canvas id="map" width="1240" height="800" role="img" aria-label="Seoul shopping districts"></canvas><p id="place" role="status">Press a dot to read one district.</p><figcaption id="mapText"></figcaption><small>Source: Seoul Open Data Plaza, sales (OA-15572), foot traffic (OA-15568), areas (OA-15560)</small></figure>
+  </div>
+  <div><h3>A four-week trial, not started</h3>
+    <div class="scroll"><table class="wide">
+      <tr><th></th><th>What happens</th><th>Carry on only if</th></tr>
+      <tr><th>Before</th><td>One merchants' association and 12 shops on one street. Two weeks of closing times are written down as they are now.</td><td>At least 8 shops join</td></tr>
+      <tr><th>Week 1</th><td>Three evenings, Thursday to Saturday. Every owner confirms the promise before it counts. Nothing goes to guests.</td><td>Owners correct no more than 1 promise in 10</td></tr>
+      <tr><th>Weeks 2–3</th><td>The same evenings. Confirmed closing times go to booked guests.</td><td>No guest is told a wrong time. One mistake stops the sending</td></tr>
+      <tr><th>Week 4</th><td>The same evenings, compared with the two weeks before the trial.</td><td>At least 2 more shops open until 23:00, with 2 questions or fewer an evening</td></tr>
+    </table></div></div>
+</section>
+<footer class="part"><p>Data: Seoul Open Data Plaza, shopping district sales (OA-15572), foot traffic (OA-15568), district areas (OA-15560) and shop counts (OA-15577). Typeface: IBM Plex Sans KR, SIL Open Font License. Street drawing generated with OpenAI GPT Image and recoloured. Model replies, tools and all other sources are listed in the <a href="https://github.com/sesepark/contest-open-if-you-are#credits">README</a>.</p></footer>
+</main>
+<dialog id="shopView"></dialog>
+<script type="module" src="web/src/main.js"></script>
+</body>
+</html>

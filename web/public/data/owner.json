@@ -1,0 +1,28 @@
+{
+ "quarter": "2025 Q4",
+ "areas": {
+  "성수카페거리": {
+   "id": "3110131",
+   "inds": {
+    "CS100001": {
+     "name": "Korean restaurant",
+     "stores": 62,
+     "nightHour": 34395,
+     "ticket": 62976
+    },
+    "CS100010": {
+     "name": "café",
+     "stores": 48,
+     "nightHour": 2254,
+     "ticket": 14224
+    },
+    "CS100009": {
+     "name": "pub",
+     "stores": 19,
+     "nightHour": 13792,
+     "ticket": 67530
+    }
+   }
+  }
+ }
+}

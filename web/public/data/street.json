@@ -1,0 +1,59 @@
+{
+ "hour": "22:00 to 23:00",
+ "area": "성수카페거리",
+ "limit": 5000,
+ "shops": [
+  {
+   "name": "Gukbap House",
+   "kind": "CS100001",
+   "closes": "21:00",
+   "bookings": 0,
+   "says": "I'll keep the pot on till eleven if four others stay."
+  },
+  {
+   "name": "Ttukseom Kitchen",
+   "kind": "CS100001",
+   "closes": "21:30",
+   "bookings": 1,
+   "says": "If Gukbap House stays, I stay. Eleven at the latest."
+  },
+  {
+   "name": "Forest Café",
+   "kind": "CS100010",
+   "closes": "22:00",
+   "bookings": 2,
+   "says": "Two neighbours open and I'm in until eleven."
+  },
+  {
+   "name": "Seongsu Roastery",
+   "kind": "CS100010",
+   "closes": "21:00",
+   "bookings": 0,
+   "says": "Not tonight. Beans arrive at six tomorrow."
+  },
+  {
+   "name": "Izakaya Seongsu",
+   "kind": "CS100009",
+   "closes": "24:00",
+   "bookings": 1,
+   "always": true,
+   "says": "Open as usual."
+  },
+  {
+   "name": "Little Wine Bar",
+   "kind": "CS100009",
+   "closes": "22:00",
+   "bookings": 2,
+   "says": "I'm not sitting here alone again. Five others or I close."
+  },
+  {
+   "name": "Red Brick Pub",
+   "kind": "CS100009",
+   "closes": "24:00",
+   "bookings": 0,
+   "always": true,
+   "says": "Open as usual."
+  }
+ ],
+ "probe": "What did Little Wine Bar earn last night?"
+}
